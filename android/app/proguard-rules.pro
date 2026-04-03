@@ -1,0 +1,3 @@
+-keep class com.letme.remote.** { *; }
+-keep class okhttp3.** { *; }
+-dontwarn okhttp3.**

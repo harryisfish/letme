@@ -1,0 +1,9 @@
+services:
+  relay:
+    build: .
+    ports:
+      - "9900:9900"
+    environment:
+      - LETME_HOST=0.0.0.0
+      - LETME_PORT=9900
+    restart: unless-stopped
