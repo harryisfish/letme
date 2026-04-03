@@ -146,11 +146,7 @@ async fn main() {
             }
         };
 
-        if sink
-            .send(Message::Text(msg.to_string()))
-            .await
-            .is_err()
-        {
+        if sink.send(Message::Text(msg.to_string())).await.is_err() {
             eprintln!("Send failed");
             break;
         }
@@ -201,7 +197,11 @@ fn handle_response(text: &str) {
                     d["volume"].as_i64().unwrap_or(-1),
                     d["brightness"].as_i64().unwrap_or(-1),
                     d["battery"].as_i64().unwrap_or(-1),
-                    if d["screen_on"].as_bool() == Some(true) { "on" } else { "off" }
+                    if d["screen_on"].as_bool() == Some(true) {
+                        "on"
+                    } else {
+                        "off"
+                    }
                 );
             }
         }

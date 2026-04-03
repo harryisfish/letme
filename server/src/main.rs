@@ -52,11 +52,7 @@ async fn main() {
     }
 }
 
-async fn handle(
-    stream: tokio::net::TcpStream,
-    addr: std::net::SocketAddr,
-    state: State,
-) {
+async fn handle(stream: tokio::net::TcpStream, addr: std::net::SocketAddr, state: State) {
     let ws = match accept_async(stream).await {
         Ok(ws) => ws,
         Err(e) => {
@@ -140,10 +136,8 @@ async fn handle(
             info!("[{tag}] phone connected");
 
             // Notify controllers
-            for (_, c) in &room.controllers {
-                let _ = c.send(Message::Text(
-                    json!({"type":"phone_online"}).to_string(),
-                ));
+            for c in room.controllers.values() {
+                let _ = c.send(Message::Text(json!({"type":"phone_online"}).to_string()));
             }
         } else {
             let online = room.phone.is_some();
@@ -181,7 +175,7 @@ async fn handle(
                             ));
                         }
                     } else {
-                        for (_, ctx) in &room.controllers {
+                        for ctx in room.controllers.values() {
                             let _ = ctx.send(msg.clone());
                         }
                     }
@@ -199,10 +193,8 @@ async fn handle(
             if role == "phone" {
                 room.phone = None;
                 info!("[{tag}] phone disconnected");
-                for (_, c) in &room.controllers {
-                    let _ = c.send(Message::Text(
-                        json!({"type":"phone_offline"}).to_string(),
-                    ));
+                for c in room.controllers.values() {
+                    let _ = c.send(Message::Text(json!({"type":"phone_offline"}).to_string()));
                 }
             } else {
                 room.controllers.remove(&id);
